@@ -1,0 +1,211 @@
+
+package assignment01;
+
+import java.io.*;
+import java.util.*;
+import java.util.regex.*;
+
+public class Hostel03 {
+
+    private static final String MANAGER_FILE = "manager_acc.txt";
+    private static final String STAFF_FILE = "staff_acc.txt";
+    private static final String RESIDENT_FILE = "resident_acc.txt";
+
+    public static void main(String[] args) {
+        initializeManagerAccount();
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.println("===== APU Hostel Management System =====");
+            System.out.println("1. LOGIN");
+            System.out.println("2. REGISTER");
+            System.out.println("3. EXIT");
+            System.out.print("Enter your choice: ");
+            
+            try {
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    login(scanner);
+                    break;
+                case 2:
+                    register(scanner);
+                    break;
+                case 3:
+                    System.out.println("Exiting system. Goodbye!");
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            scanner.nextLine(); // consume the invalid input
+        }
+    }
+}
+    
+    private static void initializeManagerAccount() {
+        File file = new File(MANAGER_FILE);
+        if (!file.exists() || file.length() == 0) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+                writer.write("AD123456,Admin123,Default Manager,manager@example.com");
+                writer.newLine();
+                System.out.println("Default manager account created.");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }    
+
+    private static void login(Scanner scanner) {
+        System.out.print("Enter UserID: ");
+        String userId = scanner.nextLine();
+        System.out.print("Enter Password: ");
+        String password = scanner.nextLine();
+
+        String fileName = getFileName(userId);
+        if (fileName == null) {
+            System.out.println("Invalid username or password. Please try again.");
+            return;
+        }
+
+    if (authenticateUser(fileName, userId, password)) {
+        System.out.println("Login successful!");
+        if (userId.startsWith("TP")) {
+            System.out.println("Welcome, Resident!");
+            // Navigate to resident page
+        } else if (userId.startsWith("ST")) {
+            System.out.println("Welcome, Staff!");
+            // Navigate to staff page
+        } else if (userId.startsWith("AD")) {
+            System.out.println("Welcome, Manager!");
+            // Navigate to manager page
+        }
+    } else {
+        System.out.println("Invalid username or password. Please try again.");
+    }
+}
+
+    private static void register(Scanner scanner) {
+        String fullName;
+        do {
+            System.out.print("Enter Full Name: ");
+            fullName = scanner.nextLine();
+            if (!fullName.matches("[a-zA-Z ]+")) {
+                System.out.println("Please ensure the full name contains only alphabetic characters.");
+            }
+        } while (!fullName.matches("[a-zA-Z ]+"));
+
+        String userId;
+        do {
+            System.out.print("Enter UserID (TPxxxxxx for Residents, STxxxxxx for Staff): ");
+            userId = scanner.nextLine();
+            if (!isValidUserId(userId)) {
+                System.out.println("Invalid UserID format. Please try again.");
+            }
+        } while (!isValidUserId(userId));
+
+        if (userId.startsWith("AD")) {
+            System.out.println("Manager account cannot be created. Only one manager account is permitted.");
+            return;
+        }
+            
+        String password;
+        do {
+            System.out.println("Note: Password must be at least 8 characters, with 1 uppercase and 3 digits.");
+            System.out.print("Enter Password: ");
+            password = scanner.nextLine();
+            if (!isValidPassword(password)) {
+                System.out.println("Invalid password. Please try again.");
+            }
+        } while (!isValidPassword(password));
+
+        String email;
+        int emailAttempts = 0;
+        do {
+            System.out.print("Enter Email: ");
+            email = scanner.nextLine();
+            if (!isValidEmail(email)) {
+                System.out.println("Invalid email format. Please try again.");
+                emailAttempts++;
+                if (emailAttempts >= 3) {
+                    System.out.println("Maximum attempts reached. Registration failed.");
+                    return;
+                }
+            }
+        } while (!isValidEmail(email));
+
+        String fileName = getFileName(userId);
+        if (fileName == null || isDuplicateUser(fileName, userId, fullName, email)) {
+            System.out.println("UserID already exists or duplicate information found.");
+            return;
+        }
+
+        saveUser(fileName, userId, password, fullName, email);
+        System.out.println("Registration successful!");
+    }
+
+    private static boolean isValidUserId(String userId) {
+        return userId.matches("AD\\d{6}|ST\\d{6}|TP\\d{6}");
+    }
+
+    private static boolean isValidPassword(String password) {
+        return password.length() >= 8 && password.matches(".*[A-Z].*") && password.matches(".*\\d.*\\d.*\\d.*");
+    }
+
+    private static boolean isValidEmail(String email) {
+        String regex = "^[\\w-]+@([\\w-]+\\.)+[\\w-]{2,}$";
+        return email.matches(regex);
+    }
+
+    private static String getFileName(String userId) {
+        if (userId.startsWith("AD")) {
+            return MANAGER_FILE;
+        } else if (userId.startsWith("ST")) {
+            return STAFF_FILE;
+        } else if (userId.startsWith("TP")) {
+            return RESIDENT_FILE;
+        }
+        return null;
+    }
+
+    private static boolean authenticateUser(String fileName, String userId, String password) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts[0].equals(userId) && parts[1].equals(password)) {
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private static boolean isDuplicateUser(String fileName, String userId, String fullName, String email) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts[0].equals(userId) || (parts[2].equals(fullName) && parts[3].equals(email))) {
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private static void saveUser(String fileName, String userId, String password, String fullName, String email) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
+            writer.write(userId + "," + password + "," + fullName + "," + email);
+            writer.newLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

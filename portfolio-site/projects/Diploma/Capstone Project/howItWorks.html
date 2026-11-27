@@ -1,0 +1,232 @@
+<!--Programmer Name: SERENE LOH ZI TING (TP075920)
+Program Name: howItWorks.html
+Description: Short introduction to user on how our website works
+First Written on: Wednesday, 6-June-2025
+Edited on: 22-June-2025-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it Works - RUNTIME FITNESS</title>
+    <link rel="icon" href="logo.png">
+    
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+            
+            body{
+                background-color: #fdf8f2;
+                color: #333;
+                line-height: 1.6;
+                overflow-x: hidden;
+                animation: fadeInBody 1s ease-in;
+            }
+
+            @keyframes fadeInBody {
+                from { opacity: 0;}
+                to { opacity: 1;}
+            }
+
+            header{
+                display:flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1.5rem 5%;
+                background-color: #fff;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+             .nav-links {
+                display: flex;
+                gap: 2rem;
+            }
+
+            button, .btn {
+                transition: all 0.3s ease;
+                transform-origin: center;
+            }
+
+            .nav-links a{
+                text-decoration: none;
+                color: #8E735B;
+                font-weight: 600;
+                position: relative;
+            }
+
+            .navbar .get-started, 
+            .navbar .login {
+                padding: 0.6rem 1.4rem;
+                border-radius: 25px;
+                font-weight: 600;
+                border: none;
+                cursor: pointer;
+                transition: all 0.3 ease;
+                transform-origin: center;
+            }
+
+            .navbar .get-started {
+                background-color: #836953;
+                color: white;
+            }
+
+            .navbar .get-started:hover {
+                background-color: #a5836b;
+                transform: scale(1.1);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+
+            .navbar .login {
+                background-color: transparent;
+                color: #836953;
+                border: 2px solid #836953;
+            }
+
+            .navbar .login:hover {
+                background-color: #f7e7db;
+                transform: scale(1.1);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links a:hover::after {
+                content:'';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #8E735B;
+            }
+
+            .nav-buttons{
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+        .hero {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff7f1;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            gap: 2rem;
+            animation: fadeInHero 1.2s ease-out;
+        }
+
+        @keyframes fadeInHero {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #2d2d2d;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero ol{
+            text-align: left;
+            padding-left: 1.2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .hero ol li {
+            margin-bottom: 1rem;
+        }
+
+        .hero-image img{
+            flex: 1;
+            text-align: center;
+            animation: zoomIn 1.2s ease;
+            width: 300px;
+            margin: 0 auto;
+            display: block;
+            height: auto;
+            max-width: 100%;
+        }
+         @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+                .hero {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .hero-text,
+                .hero-image {
+                    width: 100%;
+                }
+            }
+         
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #f3eee8;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-links">
+            <a href="homePage.php">&larr; Back to Home</a>
+        </div>
+        <div class="navbar">
+            <div class="nav-buttons">
+                <a href="login.html">
+                    <button class="login">Login</button>
+                </a>
+                <a href=register.html">
+                    <button class="get-started">Get started for free</button>
+                </a>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-text">
+        <h1>How It Works</h1>
+        <ol>
+            <li>Create your free account and complete a short fitness survey.</li>
+            <li>Choose your preferred workout and diet plan.</li>
+            <li>Start training at your own pace with guided plans.</li>
+            <li>Track your progress, get weekly reports, and adjust goals anytime.</li>
+        </ol>
+        </div>
+        <div class="hero-image">
+            <img src="howItWorks.png" alt="How It Works">
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 RUNTIME FITNESS. All rights reserved.
+    </footer>
+</body>
+</html>

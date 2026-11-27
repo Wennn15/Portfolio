@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Results</title>
+    <link rel="stylesheet" href="settings.css">
+    <style>
+        body {
+            font-family: 'Comic Neue', cursive;
+            text-align: center;
+            background: linear-gradient(135deg, #E6FFE6, #F0E6FF);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 20px;
+            background-color: transparent;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .left-section {
+            flex: 0;
+            margin-left: 20px;
+        }
+
+        .center-section {
+            flex: 0;
+            margin-left: 50px;
+        }
+
+        .logo {
+            width: 310px;
+            height: 105px;
+        }
+
+        .logo img {
+            width: 310px;
+            height: 105px;
+        }
+
+        .right-section {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .icons {
+            display: flex;
+            gap: 30px;
+        }
+
+        .icons img {
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .icons img:hover {
+            transform: scale(1.1);
+        }
+        
+        #results {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+    
+        th, td {
+            border: 1px solid #6B4E8B;
+            padding: 8px;
+            text-align: center;
+        }
+    
+        th {
+            background-color: #6B4E8B;
+            color: white;
+        }
+
+        #searchform{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; /* Space between input and button */
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        #studentID {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #6B4E8B;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #studentID:focus {
+            border-color: #8A2BE2;
+            box-shadow: 0 0 5px rgba(138, 43, 226, 0.5);
+        }
+
+        #searchForm button {
+            background-color: #6B4E8B;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+        }
+        
+        #searchForm button:hover {
+            background-color: #8A2BE2;
+            transform: scale(1.05);
+        }
+
+        #linkedStudents {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px;
+            border: 2px solid #6B4E8B;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #resultsStatus {
+            min-height: 1.5em;
+        }
+
+        #linkForm {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: end;
+            gap: 10px;
+            max-width: 760px;
+            margin: 20px auto;
+            padding: 18px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #linkForm label {
+            display: grid;
+            flex: 1 1 220px;
+            gap: 5px;
+            color: #6B4E8B;
+            text-align: left;
+        }
+
+        #linkForm input {
+            min-width: 0;
+            padding: 10px;
+            border: 2px solid #6B4E8B;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #linkForm button {
+            padding: 10px 15px;
+            border: 0;
+            border-radius: 5px;
+            background: #6B4E8B;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #linkStatus {
+            min-height: 1.5em;
+        }
+
+        .settings-container {
+            position: relative;
+        }
+
+        .settings-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .settings-toggle img {
+            display: block;
+            width: 35px;
+            height: 35px;
+        }
+
+        .settings-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            display: none;
+            min-width: 150px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .settings-dropdown.show {
+            display: block;
+        }
+
+        .logout-btn {
+            display: block;
+            padding: 12px 20px;
+            color: #6B4E8B;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover,
+        .logout-btn:focus-visible {
+            background: #F0E6FF;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="HomePage.P.html" class="home">
+            <div class="left-section">
+                <img src="images/logo2.png" alt="Logo" class="logo">
+            </div>
+        </a>
+        <div class="right-section">
+            <div class="icons">
+                <img src="images/user.icon.png" alt="User" id="userIcon" onclick="openPopup('student')">
+                <!-- profile-->
+                <div id="popup" class="popup" >
+                    <button class="close" onclick="closePopup()">X</button>
+                    <h2>Profile</h2>    
+                    
+                    <div class="form-group">
+                        <label for="Id">ID:</label>
+                        <input type="text" id="userID" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullname">Fullname:</label>
+                        <input type="text" id="fullname"><br>
+                        <span id="nameError" class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email"><br>
+                        <span id="emailError" class="error-message"></span>
+                    </div>
+
+                    <div class="button-container">
+                        <button class="resetpw" onclick="window.location.href='forgot_pw.S.html'">Reset Password</button><br>
+                        <button class="save" id="saveProfileBtn">Save Changes</button>
+                    </div>
+
+                </div>    
+                <link rel="stylesheet" href="popupStyles.css">
+                <script src="popupScript.js"></script>
+                <div class="settings-container">
+                    <button class="settings-toggle" id="settingsButton" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settingsDropdown">
+                        <img src="images/setting.icon.png" alt="">
+                    </button>
+                    <div class="settings-dropdown" id="settingsDropdown">
+                        <a class="logout-btn" href="Logout.P.php">Log Out</a>
+                    </div>
+                </div>
+    </header>
+    <h2>Link a Student Account</h2>
+    <p>Enter the student's account details to confirm that they approve linking their account to yours.</p>
+    <form id="linkForm">
+        <label for="linkStudentID">Student ID
+            <input type="number" id="linkStudentID" min="1" required>
+        </label>
+        <label for="linkStudentPW">Student password
+            <input type="password" id="linkStudentPW" required>
+        </label>
+        <button type="submit">Link Student</button>
+    </form>
+    <p id="linkStatus" aria-live="polite"></p>
+
+    <h2>View Child Results</h2>
+    <form id="searchForm">
+        <select id="linkedStudents" aria-label="Select a linked student" required>
+            <option value="">Loading linked students...</option>
+        </select>
+        <button type="submit">Refresh Results</button>
+    </form>
+
+    <p id="resultsStatus" aria-live="polite"></p>
+    <div id="results" aria-live="polite"></div>
+
+    <script>
+    const linkedStudentsSelect = document.getElementById("linkedStudents");
+    const resultsDiv = document.getElementById("results");
+    const resultsStatus = document.getElementById("resultsStatus");
+    let activeStudentID = "";
+    let resultsRequest = 0;
+
+    async function loadResults(studentID) {
+        activeStudentID = String(studentID);
+        const requestID = ++resultsRequest;
+        resultsStatus.textContent = "Refreshing results...";
+
+        try {
+            const response = await fetch(`showResult.php?studentID=${encodeURIComponent(studentID)}`);
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to load quiz results.");
+            }
+
+            if (requestID !== resultsRequest) {
+                return;
+            }
+
+            resultsDiv.replaceChildren();
+
+            if (!data.success) {
+                resultsDiv.textContent = data.message || "Unable to load quiz results.";
+                resultsStatus.textContent = "";
+                return;
+            }
+
+            if (!data.data.length) {
+                resultsDiv.textContent = data.message || "No quiz attempts found for this student yet.";
+                resultsStatus.textContent = "Updated just now.";
+                return;
+            }
+
+            const table = document.createElement("table");
+            const headings = ["Attempt ID", "Student ID", "Quiz ID", "Date", "Time", "Score", "Duration (seconds)"];
+            const header = table.createTHead().insertRow();
+            headings.forEach(heading => {
+                const cell = document.createElement("th");
+                cell.textContent = heading;
+                header.appendChild(cell);
+            });
+
+            data.data.forEach(row => {
+                const tr = table.insertRow();
+                const values = [
+                    row.attemptID,
+                    row.studentID,
+                    row.quizID,
+                    row.date,
+                    row.time,
+                    row.score,
+                    row.duration
+                ];
+                values.forEach(value => {
+                    const cell = tr.insertCell();
+                    cell.textContent = value == null ? "" : String(value);
+                });
+            });
+
+            resultsDiv.appendChild(table);
+            resultsStatus.textContent = `Updated just now. ${data.data.length} quiz attempt${data.data.length === 1 ? "" : "s"} found.`;
+        } catch (error) {
+            if (requestID !== resultsRequest) {
+                return;
+            }
+            resultsDiv.textContent = error.message || "Unable to load quiz results. Please try again.";
+            resultsStatus.textContent = "";
+        }
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        const studentID = linkedStudentsSelect.value;
+        if (!studentID) {
+            resultsDiv.textContent = "Link a student account to view quiz results.";
+            return;
+        }
+        loadResults(studentID);
+    });
+
+    linkedStudentsSelect.addEventListener("change", function() {
+        if (this.value) {
+            loadResults(this.value);
+        }
+    });
+
+    async function loadLinkedStudents(preferredStudentID = "") {
+        linkedStudentsSelect.disabled = true;
+        resultsStatus.textContent = "Loading linked student accounts...";
+
+        try {
+            const response = await fetch("showResult.php");
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to load linked student accounts.");
+            }
+
+            linkedStudentsSelect.replaceChildren();
+            if (!data.students.length) {
+                const option = document.createElement("option");
+                option.value = "";
+                option.textContent = "No linked students";
+                linkedStudentsSelect.appendChild(option);
+                linkedStudentsSelect.disabled = true;
+                activeStudentID = "";
+                resultsDiv.textContent = "Link a student account above to see their quiz results here.";
+                resultsStatus.textContent = "";
+                return;
+            }
+
+            data.students.forEach(student => {
+                const option = document.createElement("option");
+                option.value = String(student.studentID);
+                option.textContent = `${student.studentName} (ID: ${student.studentID})`;
+                linkedStudentsSelect.appendChild(option);
+            });
+
+            const selectedStudentID = data.students.some(student => String(student.studentID) === String(preferredStudentID))
+                ? String(preferredStudentID)
+                : data.students.some(student => String(student.studentID) === activeStudentID)
+                    ? activeStudentID
+                    : String(data.students[0].studentID);
+            linkedStudentsSelect.value = selectedStudentID;
+            linkedStudentsSelect.disabled = false;
+            await loadResults(selectedStudentID);
+        } catch (error) {
+            linkedStudentsSelect.replaceChildren();
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = "Unable to load linked students";
+            linkedStudentsSelect.appendChild(option);
+            linkedStudentsSelect.disabled = true;
+            resultsDiv.textContent = error.message || "Unable to load linked student accounts. Please try again.";
+            resultsStatus.textContent = "";
+        }
+    }
+
+    document.getElementById("linkForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const status = document.getElementById("linkStatus");
+        const studentID = document.getElementById("linkStudentID").value;
+        const studentPW = document.getElementById("linkStudentPW").value;
+        status.textContent = "Linking student account...";
+
+        try {
+            const response = await fetch("linkStudent.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ studentID, studentPW })
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to link the student account.");
+            }
+
+            status.textContent = data.message;
+            document.getElementById("linkStudentPW").value = "";
+            await loadLinkedStudents(data.studentID);
+        } catch (error) {
+            status.textContent = error.message || "Unable to link the student account. Please try again.";
+        }
+    });
+
+    loadLinkedStudents();
+
+    window.setInterval(function() {
+        if (!document.hidden && activeStudentID) {
+            loadLinkedStudents(activeStudentID);
+        }
+    }, 30000);
+
+    document.addEventListener("visibilitychange", function() {
+        if (!document.hidden && activeStudentID) {
+            loadLinkedStudents(activeStudentID);
+        }
+    });
+    </script>
+    <script src="settings.js"></script>
+</body>
+</html>
